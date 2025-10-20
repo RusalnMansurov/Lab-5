@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Assign Operators</title>
+</head>
+<body>
+<h1 th:text="'Assign operators for request #' + ${request.id}">Assign operators</h1>
+
+<div>
+  <p><strong>User:</strong> <span th:text="${request.userName}">Ivan</span></p>
+  <p><strong>Phone:</strong> <span th:text="${request.phone}">+7...</span></p>
+  <p><strong>Course:</strong>
+    <span th:if="${request.course != null}" th:text="${request.course.name + ' (₸' + request.course.price + ')'}">Course</span>
+    <span th:if="${request.course == null}">—</span>
+  </p>
+  <p><strong>Handled:</strong> <span th:text="${request.handled}">false</span></p>
+</div>
+
+<hr/>
+
+<!-- If request not yet handled: show selection of operators -->
+<div th:if="${!request.handled}">
+  <form th:action="@{'/requests/' + ${request.id} + '/assign'}" method="post">
+    <p>Select operators to assign (you can choose multiple):</p>
+    <div th:each="op : ${operators}">
+      <label>
+        <input type="checkbox" name="operatorIds" th:value="${op.id}" />
+        <span th:text="${op.name + ' ' + op.surname + ' — ' + op.department}">Operator</span>
+      </label>
+      <br/>
+    </div>
+
+    <div style="margin-top:10px;">
+      <button type="submit">Assign</button>
+      <a th:href="@{/requests}">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<!-- If already handled: show assigned operators and allow removing each -->
+<div th:if="${request.handled}">
+  <h3>Assigned operators</h3>
+  <ul>
+    <li th:each="op : ${request.operators}">
+      <span th:text="${op.name + ' ' + op.surname + ' (' + op.department + ')'}">Operator</span>
+
+      <!-- form to remove operator (expects controller endpoint) -->
+      <form th:action="@{'/requests/' + ${request.id} + '/operators/' + ${op.id} + '/remove'}"
+            method="post" style="display:inline;">
+        <button type="submit">Remove</button>
+      </form>
+    </li>
+    <li th:if="${#lists.isEmpty(request.operators)}">No operators assigned</li>
+  </ul>
+
+  <div style="margin-top:10px;">
+    <a th:href="@{/requests}">Back to list</a>
+  </div>
+</div>
+
+</body>
+</html>

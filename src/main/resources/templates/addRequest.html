@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Add Request</title>
+</head>
+<body>
+<h1>Add Request</h1>
+
+<form action="#" th:action="@{/requests/add}" th:object="${request}" method="post">
+  <div>
+    <label for="userName">User name:</label>
+    <input type="text" id="userName" th:field="*{userName}" required/>
+  </div>
+
+  <div>
+    <label for="phone">Phone:</label>
+    <input type="text" id="phone" th:field="*{phone}" />
+  </div>
+
+  <div>
+    <label for="commentary">Commentary:</label><br/>
+    <textarea id="commentary" th:field="*{commentary}" rows="4" cols="40"></textarea>
+  </div>
+
+  <div>
+    <label for="course">Course:</label>
+    <select id="course" name="course.id" required>
+      <option value="" disabled selected>-- choose course --</option>
+      <option th:each="c : ${courses}"
+              th:value="${c.id}"
+              th:text="${c.name + ' — ₸' + c.price}">Course</option>
+    </select>
+  </div>
+
+  <div style="margin-top:10px;">
+    <button type="submit">Add Request</button>
+    <a href="/requests">Back to list</a>
+  </div>
+</form>
+
+</body>
+</html>

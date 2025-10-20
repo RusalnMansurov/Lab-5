@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Requests</title>
+</head>
+<body>
+<h1>Requests</h1>
+
+<a href="/requests/add">Add Request</a>
+<br/><br/>
+
+<table border="1" cellpadding="6" cellspacing="0">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>User</th>
+        <th>Phone</th>
+        <th>Course (price)</th>
+        <th>Handled</th>
+        <th>Assigned Operators</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="r : ${requests}">
+        <td th:text="${r.id}">1</td>
+        <td th:text="${r.userName}">Ivan</td>
+        <td th:text="${r.phone}">+7...</td>
+        <td>
+            <span th:if="${r.course != null}" th:text="${r.course.name + ' (₸' + r.course.price + ')'}">Course (price)</span>
+            <span th:if="${r.course == null}">—</span>
+        </td>
+        <td th:text="${r.handled}">false</td>
+        <td>
+            <ul>
+                <li th:each="op : ${r.operators}" th:text="${op.name + ' ' + op.surname + ' (' + op.department + ')'}">Operator</li>
+                <li th:if="${#lists.isEmpty(r.operators)}">No operators</li>
+            </ul>
+        </td>
+        <td>
+            <a th:href="@{'/requests/' + ${r.id} + '/assign'}" th:if="${!r.handled}">Process</a>
+            <span th:if="${r.handled}">Processed</span>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
